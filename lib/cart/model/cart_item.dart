@@ -1,5 +1,5 @@
+import '../../product_model.dart';
 import 'package:flutter/material.dart';
-import 'product_model.dart';
 
 class CheckoutPage extends StatelessWidget {
   final List<Product> cartItems;
@@ -17,14 +17,11 @@ class CheckoutPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Checkout"),
-      ),
+      appBar: AppBar(title: const Text("Checkout")),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-
             Expanded(
               child: ListView.builder(
                 itemCount: cartItems.length,
@@ -34,8 +31,7 @@ class CheckoutPage extends StatelessWidget {
                   return ListTile(
                     leading: Image.network(product.image, width: 50),
                     title: Text(product.title),
-                    subtitle: Text(
-                        "${product.quantity} x \$${product.price}"),
+                    subtitle: Text("${product.quantity} x \$${product.price}"),
                     trailing: Text(
                       "\$${(product.price * product.quantity).toStringAsFixed(2)}",
                     ),
@@ -51,15 +47,14 @@ class CheckoutPage extends StatelessWidget {
               children: [
                 const Text(
                   "Grand Total:",
-                  style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 Text(
                   "\$${getTotal().toStringAsFixed(2)}",
                   style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -71,17 +66,33 @@ class CheckoutPage extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text("Order Placed Successfully!"),
-                    ),
+                    const SnackBar(content: Text("Order Placed Successfully!")),
                   );
                 },
                 child: const Text("Place Order"),
               ),
-            )
+            ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class CartItem {
+  final Product product;
+  int quantity;
+
+  CartItem({required this.product, this.quantity = 1});
+
+  Map<String, dynamic> toJson() {
+    return {'product': product.toJson(), 'quantity': quantity};
+  }
+
+  factory CartItem.fromJson(Map<String, dynamic> json) {
+    return CartItem(
+      product: Product.fromJson(json['product']),
+      quantity: json['quantity'],
     );
   }
 }

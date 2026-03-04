@@ -6,7 +6,7 @@ publish_to:
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.10.0
 
 dependencies:
   flutter:
@@ -16,6 +16,8 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   http: ^0.13.6
+  carousel_slider: ^5.0.0
+  shared_preferences: ^2.2.2
 
 
 dev_dependencies:
@@ -25,13 +27,11 @@ dev_dependencies:
   flutter_launcher_icons: ^0.13.1
   flutter_native_splash: ^2.4.0
 
-
 flutter_icons:
   android: true
   ios: true
   image_path: assets/icon/app_icon.png
   min_sdk_android: 21
-
 
 flutter_native_splash:
   color: "#ffffff"
@@ -45,17 +45,17 @@ flutter_native_splash:
 
 # The following section is specific to Flutter packages.
 flutter:
-
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
   assets:
     - assets/images/offer.png
-    - assets/images/cloths.png
-    - assets/images/elect.png
-    - assets/images/shoes.png
-    - assets/images/beauty.png
+    - assets/images/offer2.png
+    - assets/images/man.png
+    - assets/images/Electronics.png
+    - assets/images/women.png
+    - assets/images/jewellery.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
